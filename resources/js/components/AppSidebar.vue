@@ -14,28 +14,63 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { Folder, LayoutGrid, ShoppingBasket, TvMinimalPlay, Bot, Mail, Gamepad2 } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'All',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Games',
+        href: dashboard({
+            query: {
+                category: 'games'
+            }
+        }),
+        icon: Gamepad2,
+    },
+    {
+        title: 'Mail',
+        href: dashboard({
+            query: {
+                category: 'mail'
+            }
+        }),
+        icon: Mail,
+    },
+    {
+        title: 'Multimedia',
+        href: dashboard({
+            query: {
+                category: 'multimedia'
+            }
+        }),
+        icon: TvMinimalPlay,
+    },
+    {
+        title: 'Shopping',
+        href: dashboard({
+            query: {
+                category: 'shopping'
+            }
+        }),
+        icon: ShoppingBasket,
+    },
+    {
+        title: 'Socials',
+        href: dashboard({
+            query: {
+                category: 'socials'
+            }
+        }),
+        icon: Bot,
     },
 ];
 
 const footerNavItems: NavItem[] = [
-    {
-        title: 'Github Repo',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
 ];
 </script>
 
